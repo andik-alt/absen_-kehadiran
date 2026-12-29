@@ -1,6 +1,12 @@
 <?php
 require_once "config.php";
 
+// Hanya boleh dijalankan dari komputer server sendiri
+if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+    http_response_code(403);
+    die("Akses ditolak.");
+}
+
 $nama = "Administrator";
 $username = "admin";
 $password = password_hash("admin123", PASSWORD_DEFAULT);

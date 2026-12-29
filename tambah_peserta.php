@@ -10,6 +10,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.php");
     exit;
 }
+csrf_check();
 
 function e($value) {
     return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
@@ -68,9 +69,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="style.css" rel="stylesheet">
     <title>Tambah Peserta - EventAttend</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
@@ -89,6 +90,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
             <?php else: ?>
             <form method="POST">
+<?= csrf_field() ?>
                 <div class="mb-3">
                     <label class="form-label">Acara</label>
                     <select name="event_id" class="form-select" required>

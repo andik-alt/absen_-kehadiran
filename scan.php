@@ -6,10 +6,8 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-$mode = ($_GET['mode'] ?? 'masuk') === 'pulang' ? 'pulang' : 'masuk';
-
-$judul = $mode === 'pulang' ? 'SCAN BARCODE / QR - CHECK-OUT' : 'SCAN BARCODE / QR - CHECK-IN';
-$action = $mode === 'pulang' ? 'proses_pulang.php' : 'proses_scan.php';
+$judul  = 'SCAN';
+$action = 'proses_scan.php';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -50,6 +48,7 @@ $action = $mode === 'pulang' ? 'proses_pulang.php' : 'proses_scan.php';
         margin-top: 20px;
     }
 </style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -89,6 +88,7 @@ $action = $mode === 'pulang' ? 'proses_pulang.php' : 'proses_scan.php';
 
         <!-- Form Tersembunyi untuk Eksekusi Submit -->
         <form method="POST" action="<?= htmlspecialchars($action) ?>" id="formScan">
+<?= csrf_field() ?>
             <input type="hidden" name="qr_token" id="qr_token">
         </form>
 

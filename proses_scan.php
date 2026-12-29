@@ -10,7 +10,7 @@ if (!isset($_SESSION['user_id'])) {
         <meta name='viewport' content='width=device-width, initial-scale=1'>
         <title>Akses Ditolak - EventAttend</title>
         <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet'>
-        <link href='assets/css/style.css' rel='stylesheet'>
+        <link href='style.css' rel='stylesheet'>
     </head>
     <body class='bg-light d-flex align-items-center justify-content-center min-vh-100'>
         <div class='card shadow border-0 text-center p-4' style='max-width: 400px;'>
@@ -24,6 +24,8 @@ if (!isset($_SESSION['user_id'])) {
     </html>";
     exit;
 }
+
+csrf_check();
 
 $peserta = null;
 $status_type = ""; // 'success', 'warning', 'danger'
@@ -67,12 +69,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $insert = mysqli_prepare($conn, "INSERT INTO absensi (peserta_id, user_id, waktu_hadir) VALUES (?, ?, NOW())");
                 mysqli_stmt_bind_param($insert, "ii", $peserta_id, $user_id);
                 
-                if (mysqli_stmt_execute($insert)) {
+                try {
+                    $tersimpan = mysqli_stmt_execute($insert);
+                    $kode_error = mysqli_stmt_errno($insert);
+                } catch (mysqli_sql_exception $ex) {
+                    $tersimpan = false;
+                    $kode_error = $ex->getCode();
+                }
+
+                if ($tersimpan) {
                     $status_type = "success";
                     $pesan_utama = "Check-in Berhasil!";
                     // Menyesuaikan variabel tampilkan pangkat
                     $pangkat_info = !empty($peserta['pangkat']) ? " (" . htmlspecialchars($peserta['pangkat']) . ")" : "";
                     $pesan_detail = "Kehadiran untuk <strong>" . htmlspecialchars($peserta['nama']) . "</strong>" . $pangkat_info . " berhasil dicatat ke sistem.";
+                } elseif ($kode_error === 1062) {
+                    $status_type = "warning";
+                    $pesan_utama = "Sudah Melakukan Check-in!";
+                    $pesan_detail = "Kehadiran peserta ini baru saja dicatat.";
                 } else {
                     $status_type = "danger";
                     $pesan_utama = "Gagal Menyimpan";
@@ -93,7 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hasil Scan - EventAttend</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
     <style>
         .result-icon {
             width: 80px;

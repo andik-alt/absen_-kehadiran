@@ -30,6 +30,7 @@ function e($value) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Data Peserta - EventAttend</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
@@ -54,22 +55,14 @@ function e($value) {
         ?>
     <?php endif; ?>
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3 class="fw-bold">Data Peserta</h3>
-        <a href="tambah_peserta.php" class="btn btn-primary">
-            + Tambah Peserta
-        </a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h3 class="fw-bold m-0">Data Peserta</h3>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="dashboard.php" class="btn btn-secondary">Kembali</a>
+            <a href="tambah_event.php" class="btn btn-outline-primary">+ Tambah Acara</a>
+            <a href="tambah_peserta.php" class="btn btn-primary">+ Tambah Peserta</a>
+        </div>
     </div>
-
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <a href="tambah_event.php" class="btn btn-primary">
-            + Tambah acara
-        </a>
-    </div>
-    <a href="dashboard.php" class="btn btn-secondary btn-sm mt-3">
-                Kembali ke Dashboard
-    </a>
-
 
     <div class="card border-0 shadow-sm">
         <div class="card-body">
@@ -103,6 +96,7 @@ function e($value) {
 
                                     <!-- Tombol Hapus Diubah Menggunakan Form POST -->
                                     <form action="hapus_peserta.php" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus peserta ini?');">
+<?= csrf_field() ?>
                                         <input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
                                         <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
                                     </form>

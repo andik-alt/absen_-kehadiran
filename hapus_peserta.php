@@ -11,6 +11,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.php");
     exit;
 }
+csrf_check();
 
 // Validasi metode request harus POST
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -34,7 +35,7 @@ if ($id && $id > 0) {
             $_SESSION['flash_type'] = "success";
         } else {
             // Gagal eksekusi query
-            $_SESSION['flash_message'] = "Gagal menghapus data: " . mysqli_error($conn);
+            $_SESSION['flash_message'] = "Gagal menghapus data.";
             $_SESSION['flash_type'] = "danger";
         }
         

@@ -5,6 +5,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.php");
     exit;
 }
+csrf_check();
 
 $error = "";
 
@@ -33,6 +34,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         );
 
         if (mysqli_stmt_execute($stmt)) {
+            $_SESSION['flash_message'] = "Acara berhasil ditambahkan.";
+            $_SESSION['flash_type'] = "success";
             header("Location: peserta.php");
             exit;
         } else {
@@ -47,9 +50,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="style.css" rel="stylesheet">
     <title>Tambah Acara - EventAttend</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
@@ -65,6 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <?php endif; ?>
 
             <form method="POST">
+<?= csrf_field() ?>
                 <div class="mb-3">
                     <label class="form-label">Nama Acara</label>
                     <input type="text" name="nama_event"

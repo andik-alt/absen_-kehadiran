@@ -5,6 +5,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.php");
     exit;
 }
+csrf_check();
 
 function e($value) {
     return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
@@ -51,6 +52,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         mysqli_stmt_bind_param($upd, "isssi", $event_id, $nama, $pangkat, $jabatan, $id);
 
         if (mysqli_stmt_execute($upd)) {
+            $_SESSION['flash_message'] = "Data peserta berhasil diperbarui.";
+            $_SESSION['flash_type'] = "success";
             header("Location: peserta.php");
             exit;
         }
@@ -74,6 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Edit Peserta - EventAttend</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
@@ -87,6 +91,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <?php endif; ?>
 
             <form method="POST">
+<?= csrf_field() ?>
                 <input type="hidden" name="id" value="<?= (int)$peserta['id'] ?>">
 
                 <div class="mb-3">
